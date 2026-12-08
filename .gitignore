@@ -1,0 +1,5 @@
+*.log
+*.tmp
+*.img
+.env
+.vscode/
