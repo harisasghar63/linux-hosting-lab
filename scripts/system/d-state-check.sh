@@ -28,7 +28,7 @@ while getopts ":w:c:h" opt; do
 done
 [[ "$WARN" =~ ^[0-9]+$ && "$CRIT" =~ ^[0-9]+$ ]] || die "thresholds must be numbers"
 
-count=$(ps -eo state= | grep -c '^D' || true)
+count=$(ps -eo state= | awk '/^D/ { n++ } END { print n + 0 }')
 read -r l1 l5 l15 _ </proc/loadavg
 
 section "Load average: $l1 $l5 $l15 ($(nproc) CPUs)"
